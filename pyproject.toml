@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-ai-auditor"
+version = "0.1.0"
+description = "Локальный AI-аудитор отчётных комплектов"
+requires-python = ">=3.11"
+dependencies = [
+  "httpx>=0.27,<1",
+  "imagehash>=4.3,<5",
+  "numpy>=1.24,<2.4",
+  "openpyxl>=3.1,<4",
+  "paddleocr>=3,<4",
+  "paddlepaddle>=3.2,<3.3",
+  "pdfplumber>=0.11,<1",
+  "pydantic>=2.10,<3",
+  "PyMuPDF>=1.24,<2",
+  "python-docx>=1.1,<2",
+  "streamlit>=1.40,<2",
+]
+
+[project.scripts]
+ai-auditor = "ai_auditor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
